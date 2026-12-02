@@ -5,11 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bitcoin y el nuevo ciclo del mercado cripto</title>
 
+  <!-- Pre-conexión inmediata a YouTube para ganar milisegundos -->
+  <link rel="preconnect" href="https://www.youtube.com" crossorigin>
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+  <link rel="preconnect" href="https://s.ytimg.com" crossorigin>
+  <link rel="dns-prefetch" href="https://www.youtube.com">
+
   <script>
     // ============================================================
     // 👇 SOLO CAMBIA EL LINK AQUÍ CUANDO QUIERAS PONER OTRO VIDEO 👇
     const VIDEO_URL = "https://youtube.com/shorts/ijN4Tl6AzvA?si=ieyHxxvdgedUepwa";
-    const FORMATO = "vertical"; // Usa "vertical" para Shorts (9:16) o "horizontal" para normal (16:9)
+    const FORMATO = "vertical"; // "vertical" (9:16) o "horizontal" (16:9)
     // ============================================================
   </script>
 
@@ -124,6 +130,8 @@
         <iframe
           id="ytPlayer"
           title="Video destacado"
+          loading="eager"
+          fetchpriority="high"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen>
@@ -131,6 +139,26 @@
         <button id="unmuteBtn" class="unmute-btn" type="button">🔊 Activar sonido</button>
       </div>
     </section>
+
+    <!-- Se ejecuta al instante sin esperar al resto del texto -->
+    <script>
+      (function () {
+        const match = VIDEO_URL.match(/(?:shorts\/|youtu\.be\/|v=|embed\/)([a-zA-Z0-9_-]{11})/);
+        const videoId = match ? match[1] : VIDEO_URL.trim();
+        const container = document.getElementById("playerContainer");
+        const iframe = document.getElementById("ytPlayer");
+        const unmuteBtn = document.getElementById("unmuteBtn");
+
+        container.className = "player-wrapper " + (FORMATO === "horizontal" ? "horizontal" : "vertical");
+        iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${videoId}&rel=0&enablejsapi=1`;
+
+        unmuteBtn.addEventListener("click", () => {
+          iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: "unMute", args: [] }), "*");
+          iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "*");
+          unmuteBtn.style.display = "none";
+        });
+      })();
+    </script>
 
     <article>
       <p>
@@ -148,33 +176,4 @@
 
       <h2>Lo que observan los analistas</h2>
       <p>
-        Quienes siguen el mercado de cerca recomiendan mirar siempre el panorama macroeconómico: tasas de interés, fortaleza del dólar y flujos de entrada en exchanges. Aunque los ciclos alcistas suelen atraer titulares rápidos, la gestión del riesgo sigue siendo el factor que separa a los participantes de largo plazo de los movimientos impulsivos.
-      </p>
-    </article>
-  </main>
-
-  <script>
-    function extraerIdYouTube(url) {
-      const match = url.match(/(?:shorts\/|youtu\.be\/|v=|embed\/)([a-zA-Z0-9_-]{11})/);
-      return match ? match[1] : url.trim();
-    }
-
-    const videoId = extraerIdYouTube(VIDEO_URL);
-    const container = document.getElementById("playerContainer");
-    const iframe = document.getElementById("ytPlayer");
-    const unmuteBtn = document.getElementById("unmuteBtn");
-
-    container.className = "player-wrapper " + (FORMATO === "horizontal" ? "horizontal" : "vertical");
-
-    iframe.src =
-      `https://www.youtube.com/embed/${videoId}` +
-      `?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${videoId}&rel=0&enablejsapi=1`;
-
-    unmuteBtn.addEventListener("click", () => {
-      iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: "unMute", args: [] }), "*");
-      iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "*");
-      unmuteBtn.style.display = "none";
-    });
-  </script>
-</body>
-</html>
+        Quienes siguen el mercado de
